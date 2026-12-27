@@ -12,6 +12,11 @@ env:
 
 permissions: {}
 
+concurrency:
+  # A new push to a pull request cancels its previous run; push and manual runs are never cancelled
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   released:
     runs-on: ${{ matrix.os }}
